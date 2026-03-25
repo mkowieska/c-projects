@@ -1,0 +1,122 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+
+//wrzuć ile sie da (powtarzające sie operacje) do funkcji
+//zrób sprawdzanie czy wartości zczytywane z macierzy A i B są w przedziale 0-100
+//upewnij sei czy wszystko jest na pewno na wskaźnikach jak należy
+//sprawdzić czy podana ilość wierszy i kolumny ma liczby, tzn czy nie są tam wartości 0 lub losowe z pamięci
+
+//fscanf pobiera z pliku wartość i usuwa ją z pamięci tzn nie przeczyta tej samej wartości dwukrotnie, nie ważne co
+int main()
+{
+    int i, j, x, z, n, m, l;
+    FILE* pwe1, * pwe2, * wynik;
+    int** A;
+    int** B;
+    int** C;
+    errno_t err;
+    err = fopen_s(&pwe1, "pwe1.txt", "r"); //zapisywanie wyniku błędu do zmiennej err
+    if (err != 0) { //gdy err = 0 plik sie otworzył poprawnie, w innym wypadku nie ma pliku
+        printf("brak pliku pwe1.txt");
+        return 0;
+    }
+    err = fopen_s(&pwe2, "pwe2.txt", "r"); //to samo dla 2 pliku
+    if (err != 0) {
+        printf("brak pliku pwe2.txt");
+        return 0;
+    }
+
+    //zczytywanie z pliku do funkcji
+    fscanf_s(pwe1, "%d %d", &x, &z); //zczytywanie wymiarów macierzy A
+    fscanf_s(pwe2, "%d %d", &n, &m); //zczytywanie wymiarów macierzy B
+    if (z != n) { //sprawdzenie warunku mnożenia
+        printf("Nie mozna pomnozyc macierzy");
+        return 0;
+    }
+    printf("%d %d %d %d", x, z, n, m); //kontrolne wypisywanie wymiarów obu macierzy, można usunąć
+    //rezerwacja pamięci do funkcji
+    A = (int**)malloc(x * sizeof(int*));
+    for (i = 0; i < x; i++) {
+        A[i] = (int*)malloc(z * sizeof(int));
+    }
+    B = (int**)malloc(n * sizeof(int*));
+    for (i = 0; i < n; i++) {
+        B[i] = (int*)malloc(m * sizeof(int));
+    }
+    C = (int**)malloc(x * sizeof(int*));
+    for (i = 0; i < x; i++) {
+        C[i] = (int*)malloc(m * sizeof(int));
+    }
+
+    /*if (feof(pwe1) != (x * z)-2) {
+        printf("\nilosc liczb w pliku nie odpowiada podanemu wymiarowi");
+        return 0;
+    }*/
+    for (i = 0; i < x; i++) {
+        for (j = 0; j < z; j++) {
+            fscanf_s(pwe1, "%d", &A[i][j]); //przypisywanie kolejnych liczb z pliku do odpowiednich pozycji w macierzy A (wiersz,kolumna)
+        }
+        printf("\n");
+
+    }
+    fclose(pwe1); //zamknięcie pliku z macierzą A
+
+
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < m; j++) {
+            fscanf_s(pwe2, "%d", &B[i][j]); //przypisywanie kolejnych liczb z pliku do odpowiednich pozycji w macierzy B (wiersz,kolumna)
+        }
+        printf("\n");
+
+    }
+    fclose(pwe2); //zamknięcie pliku z macierzą B
+
+    //mnożenie macierzy do funkcji
+    for (i = 0; i < x; i++) {
+        for (j = 0; j < m; j++) {
+            C[i][j] = 0;
+            for (l = 0; l < z; l++) {
+                C[i][j] = C[i][j] + A[i][l] * B[l][j];
+            }
+        }
+    }
+    
+    
+    errno_t err2;
+    err2 = fopen_s(&wynik, "wynik.txt", "w"); //zapisywanie wyniku błędu do zmiennej err2
+    if (err2 != 0) //jeśli err2 nie jest 0 to coś poszło nie tak z tworzeniem pliku, w innym wypadku jest ok
+    {
+        printf("error");
+        exit(1);
+    }
+    //wypisywanie do pliku do funkcji
+    fprintf_s(wynik, "Macierz wynikowa: \n");
+    for (i = 0; i < x; i++) {
+        for (j = 0; j < m; j++) {
+            fprintf(wynik, "%d ", C[i][j]); //zapisywanie w odpowidnim wierzu i kolumnie wartości wynikowych macierzy wynikowej
+        }
+        fprintf(wynik, "\n"); //zapisanie do pliku znaku nowej linii aby zachować przejrzystość macierzy wynikowej
+    }
+    fclose(wynik); //zamknięcie pliku z macierzą wynikową
+
+    //zwalnianie pamięci do funkcji
+    for (int i = 0; i < x; ++i) {
+        free(A[i]);
+    }
+    free(A);
+
+
+    for (int i = 0; i < n; ++i) {
+        free(B[i]);
+    }
+    free(B);
+
+
+    for (int i = 0; i < x; ++i) {
+        free(C[i]);
+    }
+    free(C);
+    printf("Wynik zapisano do pliku wynik.txt");
+    return 0;
+}

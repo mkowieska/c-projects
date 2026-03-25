@@ -1,0 +1,42 @@
+int main{
+int r=7;
+FILE *p;
+p=fopen ("nazwa pliku","tryb do odczytu/zapisu"); np fopen("test.txt","r"); (zamiast r to "w" jesli chcemy cos wpisac w pliku)
+**jesli mamy dwa pliki to dajemy->**fopen_s(&p,"text.txt","r");
+fscanf(p,"%d",&a);
+(przy (p,"%d") pierwsza wartosc calkowita do bialego znaku)
+(mozna zrobic fscanfa w petli)
+
+(np. mozna dodac)fprintf(p,"%d",a);
+                 ....(to samo jak ma fscanf)
+
+feof(p)
+(koniec plkiku)(to znaczy, ze jak koncowy znowu bedzie ten sam to oznacza, ze osiagnelismy koniec pliku)
+
+flose(p);        ....(tez namkac!)
+}
+
+
+
+zad na dzis modyfikacja
+
+AxB=>C
+macierze mamy zapisane w pliku tesktowym
+w formacie np 2 3 1 1 \n
+              1 1 1 1
+              2 2 2 2
+odczytac te pliki do macierzy i pomnozyc macierze i zapisac do printf
+odczytac 2 macierze wejscowe z roznych dwoch plikow (wejscowych) i zapisac macierz c w innym pliku(wyjscowym)
+
+uzytkownik wprowadza ilosc macierzy
+umiescic w pliku 4 3 (dwie pierwsze wartosci) chodzi o 4 3 
+                                                       2 3 1 1 \n
+                                                       1 1 1 1
+                                                       2 2 2 2 
+na pobu napisac macierz dowolnego wymiaru, np jak sie zapyta o 1000 na 1000 to, zeby nie liczyc lub mozna stworzyc trzy macierze (lepiej niz wieksze od 10)
+
+0-100 !
+
+//zaczac od pierwszego pliku, odczytac zapisac i zamknac
+
+
